@@ -246,3 +246,41 @@ openstack server create \
 (nova-libvirt)[root@os-u /]$ virsh list
 ```
 
+# Kolla Ansible CLI
+When running the kolla-ansible CLI, additional arguments may be passed to ansible-playbook via the EXTRA_OPTS environment variable.
+
+kolla-ansible -i INVENTORY deploy  
+ is used to deploy and start all Kolla containers.
+
+kolla-ansible -i INVENTORY destroy  
+ is used to clean up containers and volumes in the cluster.
+
+kolla-ansible -i INVENTORY mariadb_recovery  
+ is used to recover a completely stopped mariadb cluster.
+
+kolla-ansible -i INVENTORY prechecks  
+ is used to check if all requirements are meet before deploy for each of the OpenStack services.
+
+kolla-ansible -i INVENTORY post-deploy  
+ is used to do post deploy on deploy node to get the admin openrc file.
+
+kolla-ansible -i INVENTORY pull  
+ is used to pull all images for containers.
+
+kolla-ansible -i INVENTORY reconfigure  
+ is used to reconfigure OpenStack service.
+
+kolla-ansible -i INVENTORY upgrade  
+ is used to upgrades existing OpenStack Environment.
+
+kolla-ansible -i INVENTORY check  
+ is used to do post-deployment smoke tests.
+
+kolla-ansible -i INVENTORY stop  
+ is used to stop running containers.
+
+kolla-ansible -i INVENTORY deploy-containers  
+ is used to check and if necessary update containers, without generating configuration.
+
+kolla-ansible -i INVENTORY prune-images  
+ is used to prune orphaned Docker images on hosts.
