@@ -6,92 +6,66 @@ The host machine must satisfy the following minimum requirements:
 * 8GB main memory
 * 40GB disk space
 See the support matrix for details of supported host Operating Systems.
+# Hands-on env
+* CentOS 8 Stream
+* kernel 4.18.0-338
+* 8core 
+* 16GB ram
+* 50GB disk 
+* 2 network interfaces ( ens32, ens35 )
 
-## Hands-on env
-	• CentOS 8 Stream
-	• kernel 4.18.0-338
-	• 8core 
-	• 16GB ram
-	• 50GB disk 
-	• 2 network interfaces ( ens32, ens35 )
-
-Install dependencies
+# Install dependencies
 Typically commands that use the system package manager in this section must be run with root privileges.
+
 It is generally recommended to use a virtual environment to install Kolla Ansible and its dependencies, to avoid conflicts with the system site packages. Note that this is independent from the use of a virtual environment for remote execution, which is described in Virtual Environments.
-	1. For Debian or Ubuntu, update the package index.
-sudo apt update
-	2. Install Python build dependencies:
+1. Install Python build dependencies:
 For CentOS or RHEL 8, run:
+```
 sudo dnf install python3-devel libffi-devel gcc openssl-devel python3-libselinux
-For Debian or Ubuntu, run:
-sudo apt install python3-dev libffi-dev gcc libssl-dev
-Install dependencies using a virtual environment
-If not installing Kolla Ansible in a virtual environment, skip this section.
-	1. Install the virtual environment dependencies.
-For CentOS or RHEL 8, you don’t need to do anything.
-For Debian or Ubuntu, run:
-sudo apt install python3-venv
-	2. Create a virtual environment and activate it:
-python3 -m venv /path/to/venvsource /path/to/venv/bin/activate
-The virtual environment should be activated before running any commands that depend on packages installed in it.
-	3. Ensure the latest version of pip is installed:
-pip install -U pip
-	4. Install Ansible. Kolla Ansible requires at least Ansible 2.10 and supports up to 4.
-pip install 'ansible<5.0'
-Install dependencies not using a virtual environment
+```
+## Install dependencies not using a virtual environment
 If installing Kolla Ansible in a virtual environment, skip this section.
-	1. Install pip.
+1. Install pip.
 For CentOS or RHEL, run:
+```
 sudo dnf install python3-pip
-For Debian or Ubuntu, run:
-sudo apt install python3-pip
-	2. Ensure the latest version of pip is installed:
+```
+2. Ensure the latest version of pip is installed:
+```
 sudo pip3 install -U pip
-	3. Install Ansible. Kolla Ansible requires at least Ansible 2.10 and supports up to 4.
+```
+3. Install Ansible. Kolla Ansible requires at least Ansible 2.10 and supports up to 4.
 For CentOS or RHEL, run:
+```
 sudo dnf install ansible
-For Debian or Ubuntu, run:
-sudo apt install ansible
+```
  
-Note
-If the installed Ansible version does not meet the requirements, one can use pip: sudo pip install -U 'ansible<3.0'. Beware system package upgrades might interfere with that so it is recommended to uninstall the system package first. One might be better off with the virtual environment method to avoid this pitfall.
+> Note
+> If the installed Ansible version does not meet the requirements, one can use pip: sudo pip install -U 'ansible<3.0'. Beware system package > upgrades might interfere with that so it is recommended to uninstall the system package first. One might be better off with the virtual > > environment method to avoid this pitfall.
 
-## install net tools (for netstat)
-dnf install net-tools
-
-## install epel (for ansible)
+4. Install epel (for ansible)
+```
 dnf install epel-release.noarch 
-
-## cent8.4 requirement - remove
+```
+5. Remove conflict packages
+```
 rpm -e --nodeps python3-pyyaml-3.12-12.el8.x86_64
-Install Kolla-ansible
-Install Kolla-ansible for deployment or evaluation
-	1. Install kolla-ansible and its dependencies using pip.
-If using a virtual environment:
-pip install kolla-ansible
-If not using a virtual environment:
-sudo pip3 install kolla-ansible
-	2. Create the /etc/kolla directory.
-sudo mkdir -p /etc/kolla
-	sudo chown $USER:$USER /etc/kolla
-	3. Copy globals.yml and passwords.yml to /etc/kolla directory.
-If using a virtual environment:
-cp -r /path/to/venv/share/kolla-ansible/etc_examples/kolla/* /etc/kolla
-If not using a virtual environment, run:
-cp -r /usr/local/share/kolla-ansible/etc_examples/kolla/* /etc/kolla
-	4. Copy all-in-one and multinode inventory files to the current directory.
-If using a virtual environment:
-cp /path/to/venv/share/kolla-ansible/ansible/inventory/* .
-If not using a virtual environment, run:
-cp /usr/local/share/kolla-ansible/ansible/inventory/* .
-Install Kolla for development
-	1. Clone kolla and kolla-ansible repositories from git.
-	## install git
-	dnf install git
-	git clone https://github.com/openstack/kolla 
-	git clone https://github.com/openstack/kolla-ansible
-	2. Checkout "ussuri version" (If install specific verison)
-	============>>>>>>>>>>>>>>>>>>
+rpm -e --nodeps runc-1.0.2-1.module_el8.6.0+926+8bef8ae7.x86_64
+```
+6. Install tools (not mandatory)
+dnf install net-tools tmux
+
+# Install Kolla-ansible
+## Install Kolla for development
+1. Clone kolla and kolla-ansible repositories from git.
+install git
+```
+dnf install git
+git clone https://github.com/openstack/kolla           (not mandatory)
+git clone https://github.com/openstack/kolla-ansible
+```
+2. Checkout "ussuri version" (If install specific verison)
+
 	3. Install requirements of kolla and kolla-ansible:
 If using a virtual environment:
 pip install ./kolla
