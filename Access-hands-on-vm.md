@@ -17,23 +17,11 @@
 |14|192.168.1.174|192.168.1.184|정진호|
 |15|192.168.1.175|192.168.1.185||
 
-
-
-first interface ip
-192.168.1.151 ~ 160
-second interface ip
-192.168.1.161 ~ 170
-
-192.168.1.171 ~ 175
-192.168.1.181 ~ 185
-
-vpn 접속 방법 입니다.
-
-vpn.sparkandassociates.com
-인증 방식: L2TP PSK
-인증 정보:
- - 사용자 계정: spark
- - 사용자 비번: tmvkzm1!
- - Pre Shared Key: sejongvpn
-
-PSK 는 “공유 인증” (?) 란에 넣으시면 됩니다.
+# Access VPN
+## spark vpn env
+IP or domain : vpn.sparkandassociates.com
+Auth method 인증 방식: L2TP PSK
+Auth info :
+* 사용자 계정: 
+* 사용자 비번: 
+* Pre Shared Key: 
