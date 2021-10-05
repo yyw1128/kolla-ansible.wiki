@@ -19,9 +19,11 @@
 
 # Access VPN
 ## spark vpn env
-IP or domain : vpn.sparkandassociates.com
-Auth method 인증 방식: L2TP PSK
-Auth info :
-* 사용자 계정: 
-* 사용자 비번: 
-* Pre Shared Key: 
+### IP or domain
+vpn.sparkandassociates.com
+### Auth method 인증 방식
+L2TP PSK
+### Auth info
+USER ID: 
+USER PW: 
+Pre Shared Key: 
