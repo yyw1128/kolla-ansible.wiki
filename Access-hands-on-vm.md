@@ -24,6 +24,6 @@ vpn.sparkandassociates.com
 ### Auth method 인증 방식
 L2TP PSK
 ### Auth info
-USER ID
-USER PW 
-Pre Shared Key 
+USER ID:  
+USER PW:  
+Pre Shared Key:   
