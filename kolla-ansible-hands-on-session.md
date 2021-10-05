@@ -1,10 +1,10 @@
 # Recommended reading
 It’s beneficial to learn basics of both Ansible and Docker before running Kolla Ansible.
-### Host machine requirements
+# Host machine requirements
 The host machine must satisfy the following minimum requirements:
-	• 2 network interfaces
-	• 8GB main memory
-	• 40GB disk space
+* 2 network interfaces
+* 8GB main memory
+* 40GB disk space
 See the support matrix for details of supported host Operating Systems.
 
 ## Hands-on env
