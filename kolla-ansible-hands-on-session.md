@@ -213,7 +213,7 @@ When this playbook finishes, OpenStack should be up, running and functional! If 
 # Using OpenStack
 1. Install the OpenStack CLI client:
 ```
-pip install python-openstackclient
+pip3 install python-openstackclient
 ```
 2. OpenStack requires an openrc file where credentials for admin user are set. To generate this file:
 * For deployment or evaluation, run:
