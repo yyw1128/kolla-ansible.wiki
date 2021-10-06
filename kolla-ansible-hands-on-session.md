@@ -166,10 +166,6 @@ Next we need to provide floating IP for management traffic. This IP will be mana
 kolla_internal_vip_address: "{same as ens32 (first interface)}"
 ```
 ### Enable additional services
-By default Kolla Ansible provides a bare compute kit, however it does provide support for a vast selection of additional services. To enable them, set enable_* to “yes”. For example, to enable Block Storage service:
-```
-enable_cinder: "yes"
-```
 Kolla now supports many OpenStack services, there is a list of available services. For more information about service configuration, Please refer to the Services Reference Guide.
 ### Multiple globals files
 For a more granular control, enabling any option from the main globals.yml file can now be done using multiple yml files. Simply, create a directory called globals.d under /etc/kolla/ and place all the relevant *.yml files in there. The kolla-ansible script will, automatically, add all of them as arguments to the ansible-playbook command.
