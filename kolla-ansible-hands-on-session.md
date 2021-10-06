@@ -181,8 +181,10 @@ enable_haproxy: "no"
 nova_compute_virt_type: "qemu"
 ```
 ### Custom docker registry settings
+```
 docker_registry: 192.168.1.211:5000
 docker_registry_insecure: yes
+```
 	
 # Deployment
 After configuration is set, we can proceed to the deployment phase. First we need to setup basic host-level dependencies, like docker.
