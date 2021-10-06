@@ -34,19 +34,18 @@ sudo dnf install python3-pip
 ```
 sudo pip3 install -U pip
 ```
-3. Install Ansible. Kolla Ansible requires at least Ansible 2.10 and supports up to 4.
-For CentOS or RHEL, run:
-```
-sudo dnf install ansible
-```
- 
-> Note
-> If the installed Ansible version does not meet the requirements, one can use pip: sudo pip install -U 'ansible<3.0'. Beware system package > upgrades might interfere with that so it is recommended to uninstall the system package first. One might be better off with the virtual > > environment method to avoid this pitfall.
-
-4. Install epel (for ansible)
+3. Install epel (for ansible)
 ```
 dnf install epel-release.noarch 
 ```
+4. Install Ansible. Kolla Ansible requires at least Ansible 2.10 and supports up to 4.
+For CentOS or RHEL, run:
+```
+sudo dnf install ansible
+``` 
+> Note
+> If the installed Ansible version does not meet the requirements, one can use pip: sudo pip install -U 'ansible<3.0'. Beware system package > upgrades might interfere with that so it is recommended to uninstall the system package first. One might be better off with the virtual > > environment method to avoid this pitfall.
+
 5. Remove conflict packages
 ```
 rpm -e --nodeps python3-pyyaml-3.12-12.el8.x86_64
