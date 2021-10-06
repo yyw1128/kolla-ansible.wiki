@@ -279,3 +279,18 @@ kolla-ansible -i INVENTORY deploy-containers
 
 kolla-ansible -i INVENTORY prune-images  
  is used to prune orphaned Docker images on hosts.
+
+
+### docker insecure custom option
+/etc/docker/daemon.json
+```
+{
+    "insecure-registries": [
+        "192.168.1.211:5000"
+    ],
+    "log-opts": {
+        "max-file": "5",
+        "max-size": "50m"
+    }
+}
+```
