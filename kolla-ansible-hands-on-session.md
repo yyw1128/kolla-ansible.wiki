@@ -52,7 +52,9 @@ rpm -e --nodeps python3-pyyaml-3.12-12.el8.x86_64
 rpm -e --nodeps runc-1.0.2-1.module_el8.6.0+926+8bef8ae7.x86_64
 ```
 6. Install tools (not mandatory)
+```
 dnf install net-tools tmux
+```
 
 # Install Kolla-ansible
 ## Install Kolla for development
